@@ -18,6 +18,7 @@ English | [简体中文](README.zh-CN.md)
   - **Raw NCI Fallback**: Direct controller communication via vendor NCI commands with automatic parameter snapshot and restore.
 - **UID Support**: 4-byte, 7-byte, and 10-byte NFC-A UIDs.
 - **Card Management**: Read cards via NFC, enter hex UIDs manually, set default card, and mask UIDs for privacy.
+- **Optional Hidden Launcher Icon**: Hide or restore the app launcher icon from the app menu and reopen the app from Android app info.
 - **Material 3 Expressive UI**: Dynamic Color, smooth transitions, swipe actions, and haptics.
 
 ## Screenshots

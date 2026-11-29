@@ -55,6 +55,7 @@ val MockCards = listOf(
 
 class CardsViewModel(application: Application) : AndroidViewModel(application) {
     private val store = CardStore(application)
+    private val appIcon = AppIconController(application)
     private val emulator = NfcEmulationCoordinator(application)
     private val executor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -110,6 +111,9 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     var restartDiscoveryAfterSwitch by mutableStateOf(emulator.restartDiscoveryAfterSwitch)
         private set
 
+    var appIconHidden by mutableStateOf(appIcon.isHidden)
+        private set
+
     val grantCommand: String
         get() = "adb shell pm grant ${getApplication<Application>().packageName} " +
             "android.permission.WRITE_SECURE_SETTINGS"
@@ -158,6 +162,20 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleRestartDiscoveryAfterSwitch() {
         restartDiscoveryAfterSwitch = !restartDiscoveryAfterSwitch
         emulator.restartDiscoveryAfterSwitch = restartDiscoveryAfterSwitch
+    }
+
+    fun refreshAppIconState() {
+        appIconHidden = appIcon.isHidden
+    }
+
+    fun toggleAppIcon() {
+        val hidden = !appIconHidden
+        if (hidden && !hasSecureSettingsPermission()) {
+            secureSettingsGranted = false
+            emulatorUiState = emulatorUiState.copy(permissionRequired = true)
+            return
+        }
+        appIconHidden = if (appIcon.setHidden(hidden)) hidden else appIcon.isHidden
     }
 
     /** Read from the system each time, so a language picked in system settings shows here too. */
