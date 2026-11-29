@@ -58,6 +58,22 @@ class CardPickerActivity : ComponentActivity() {
                     onToggleActive = select@{ id ->
                         if (busyCardId != null) return@select
                         if (id == activeId) {
+                            val selected = cards.find { it.id == id } ?: return@select
+                            busyCardId = selected.id
+                            executor.execute {
+                                val failure = deactivateCard()
+                                mainHandler.post {
+                                    busyCardId = null
+                                    if (failure == null) {
+                                        activeId = null
+                                        NfcFieldReceiver.markSelectionCompleted(this@CardPickerActivity)
+                                        PixelCardTileService.requestTileUpdate(this@CardPickerActivity)
+                                        finish()
+                                    } else {
+                                        error = failure.message ?: getString(R.string.nfc_operation_failed)
+                                    }
+                                }
+                            }
                             return@select
                         }
                         val selected = cards.find { it.id == id } ?: return@select
@@ -70,13 +86,19 @@ class CardPickerActivity : ComponentActivity() {
                                 if (failure == null) {
                                     activeId = selected.id
                                     NfcFieldReceiver.markSelectionCompleted(this@CardPickerActivity)
+                                    PixelCardTileService.requestTileUpdate(this@CardPickerActivity)
+                                    finish()
                                 } else {
                                     error = failure.message ?: getString(R.string.nfc_operation_failed)
                                 }
                             }
                         }
                     },
-                    onToggleDefault = {},
+                    onToggleDefault = { id ->
+                        defaultId = if (defaultId == id) null else id
+                        store.saveDefaultCardId(defaultId)
+                        PixelCardTileService.requestTileUpdate(this@CardPickerActivity)
+                    },
                     onAddCard = {},
                     onEditCard = {},
                     managementEnabled = false,
@@ -161,6 +183,23 @@ class CardPickerActivity : ComponentActivity() {
             }.exceptionOrNull()
             rollbackError?.let(activationError::addSuppressed)
             activationError
+        }
+    }
+
+    private fun deactivateCard(): Throwable? {
+        if (checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) {
+            return NfcEmulationException(getString(R.string.permission_required))
+        }
+        if (!emulator.isSupported) {
+            return NfcEmulationException(getString(R.string.uid_emulation_unsupported))
+        }
+
+        return try {
+            emulator.deactivate()
+            store.saveActiveCardId(null)
+            null
+        } catch (deactivationError: Throwable) {
+            deactivationError
         }
     }
 }

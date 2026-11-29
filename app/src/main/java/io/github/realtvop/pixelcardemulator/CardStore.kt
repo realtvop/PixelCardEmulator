@@ -1,6 +1,7 @@
 package io.github.realtvop.pixelcardemulator
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
@@ -63,6 +64,14 @@ class CardStore(context: Context) {
         check(preferences.edit().putString(ActiveCardKey, id).commit()) {
             "Could not save the active card"
         }
+    }
+
+    fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+    }
+
+    fun unregisterListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
+        preferences.unregisterOnSharedPreferenceChangeListener(listener)
     }
 }
 

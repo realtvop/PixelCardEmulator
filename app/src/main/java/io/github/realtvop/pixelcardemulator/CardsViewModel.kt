@@ -1,6 +1,7 @@
 package io.github.realtvop.pixelcardemulator
 
 import android.app.Application
+import android.content.SharedPreferences
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Handler
@@ -114,7 +115,29 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
         get() = "adb shell pm grant ${getApplication<Application>().packageName} " +
             "android.permission.WRITE_SECURE_SETTINGS"
 
+    private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        when (key) {
+            "active_card" -> {
+                mainHandler.post {
+                    activeId = store.loadActiveCardId()?.takeIf { id -> cards.any { it.id == id } }
+                }
+            }
+            "default_card" -> {
+                mainHandler.post {
+                    defaultId = store.loadDefaultCardId()
+                }
+            }
+            "cards" -> {
+                mainHandler.post {
+                    cards = store.loadCards()
+                    activeId = store.loadActiveCardId()?.takeIf { id -> cards.any { it.id == id } }
+                }
+            }
+        }
+    }
+
     init {
+        store.registerListener(preferenceListener)
         val hasPendingEmulation = emulator.hasPendingRestore
         if (hasPendingEmulation) {
             if (activeId == null) pendingAction = PendingAction.RestoreAfterRestart
@@ -128,6 +151,7 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     fun setActive(id: String?) {
         activeId = id
         store.saveActiveCardId(id)
+        PixelCardTileService.requestTileUpdate(getApplication())
     }
 
     fun refreshActiveCard() {
@@ -148,6 +172,7 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleDefault(id: String) {
         defaultId = if (defaultId == id) null else id
         store.saveDefaultCardId(defaultId)
+        PixelCardTileService.requestTileUpdate(getApplication())
     }
 
     fun toggleForceRaw() {
@@ -178,6 +203,7 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
         val previous = cards.find { it.id == id }
         cards = cards.map { if (it.id == id) it.copy(name = name, uid = uid) else it }
         store.saveCards(cards)
+        PixelCardTileService.requestTileUpdate(getApplication())
         if (activeId == id && !emulatorUiState.busy) {
             cards.find { it.id == id }?.let { runAction(PendingAction.Activate(it, previous)) }
         }
@@ -254,6 +280,7 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     override fun onCleared() {
+        store.unregisterListener(preferenceListener)
         shizukuPermissionGranter.close()
         executor.shutdownNow()
         super.onCleared()
@@ -267,6 +294,7 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
             store.saveDefaultCardId(null)
         }
         store.saveCards(cards)
+        PixelCardTileService.requestTileUpdate(getApplication())
     }
 
     private fun runAction(action: PendingAction) {
