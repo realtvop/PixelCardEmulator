@@ -157,6 +157,8 @@ class MainActivity : ComponentActivity() {
                         onToggleForceRaw = viewModel::toggleForceRaw,
                         restartDiscoveryAfterSwitch = viewModel.restartDiscoveryAfterSwitch,
                         onToggleRestartDiscoveryAfterSwitch = viewModel::toggleRestartDiscoveryAfterSwitch,
+                        appIconHidden = viewModel.appIconHidden,
+                        onToggleAppIcon = viewModel::toggleAppIcon,
                         language = viewModel.language,
                         onLanguageSelected = viewModel::setLanguage,
                         showPermissionBanner = !viewModel.secureSettingsGranted && !viewModel.forceRaw,
@@ -288,6 +290,7 @@ class MainActivity : ComponentActivity() {
         viewModel.attachActivity(this)
         viewModel.refreshPermission()
         viewModel.refreshActiveCard()
+        viewModel.refreshAppIconState()
     }
 
     override fun onPause() {

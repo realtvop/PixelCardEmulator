@@ -100,6 +100,8 @@ fun CardListScreen(
     onToggleForceRaw: () -> Unit = {},
     restartDiscoveryAfterSwitch: Boolean = true,
     onToggleRestartDiscoveryAfterSwitch: () -> Unit = {},
+    appIconHidden: Boolean = false,
+    onToggleAppIcon: () -> Unit = {},
     language: AppLanguage = AppLanguage.SystemDefault,
     onLanguageSelected: (AppLanguage) -> Unit = {},
     showPermissionBanner: Boolean = false,
@@ -115,6 +117,7 @@ fun CardListScreen(
     var swipedCardId by remember { mutableStateOf<String?>(null) }
     var appMenuOpen by remember { mutableStateOf(false) }
     var languageDialogOpen by remember { mutableStateOf(false) }
+    var hideAppIconDialogOpen by remember { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
     // The banner stays composed while it animates away, after updateVersion has gone back to null.
     var shownUpdateVersion by remember { mutableStateOf(updateVersion.orEmpty()) }
@@ -189,6 +192,25 @@ fun CardListScreen(
                                         },
                                         trailingIcon = {
                                             if (restartDiscoveryAfterSwitch) {
+                                                Icon(
+                                                    Icons.Rounded.Check,
+                                                    contentDescription = stringResource(R.string.enabled),
+                                                )
+                                            }
+                                        },
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.hide_app_icon)) },
+                                        onClick = {
+                                            appMenuOpen = false
+                                            if (appIconHidden) {
+                                                onToggleAppIcon()
+                                            } else {
+                                                hideAppIconDialogOpen = true
+                                            }
+                                        },
+                                        trailingIcon = {
+                                            if (appIconHidden) {
                                                 Icon(
                                                     Icons.Rounded.Check,
                                                     contentDescription = stringResource(R.string.enabled),
@@ -288,6 +310,29 @@ fun CardListScreen(
                 onLanguageSelected(it)
             },
             onDismiss = { languageDialogOpen = false },
+        )
+    }
+
+    if (hideAppIconDialogOpen) {
+        AlertDialog(
+            onDismissRequest = { hideAppIconDialogOpen = false },
+            title = { Text(stringResource(R.string.hide_app_icon_title)) },
+            text = { Text(stringResource(R.string.hide_app_icon_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        hideAppIconDialogOpen = false
+                        onToggleAppIcon()
+                    },
+                ) {
+                    Text(stringResource(R.string.hide_app_icon))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { hideAppIconDialogOpen = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
         )
     }
 }
