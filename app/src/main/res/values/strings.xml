@@ -74,6 +74,7 @@
     <string name="automatic_card_picker">Show card picker when read</string>
     <string name="raw_nci_mode">Raw NCI mode</string>
     <string name="brief_disconnect_on_card_switch">Disconnect NFC for 250 ms when switching</string>
+    <string name="no_active_card">No active card</string>
     <string name="enabled">Enabled</string>
     <string name="set_up">Set up</string>
     <string name="language">Language</string>
