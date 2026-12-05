@@ -41,6 +41,7 @@ jobs:
             -e "s/__VERSION_NAME__/$version_name/g" \
             -e "s/__VERSION_CODE__/$version_code/g" \
             -e "s/__COMMIT__/$GITHUB_SHA/g" \
+            -e "s|^Repo: .*|Repo: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git|" \
             .github/fdroid/metadata.yml.in \
             > "$RUNNER_TEMP/fdroiddata/metadata/$FDROID_APP_ID.yml"
 
@@ -70,6 +71,9 @@ jobs:
             --env HOST_OWNER="$(id -u):$(id -g)" \
             registry.gitlab.com/fdroid/fdroidserver:buildserver \
             /opt/ci/build-in-container.sh
+
+      - name: Check 16 KB page alignment
+        run: python3 scripts/check-apk-page-alignment.py "$RUNNER_TEMP"/fdroiddata/tmp/*.apk
 
       - name: Upload F-Droid build artifacts
         uses: actions/upload-artifact@v4

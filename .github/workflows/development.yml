@@ -27,6 +27,9 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug
 
+      - name: Check 16 KB page alignment
+        run: python3 scripts/check-apk-page-alignment.py app/build/outputs/apk/debug/app-debug.apk
+
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:

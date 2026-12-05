@@ -46,6 +46,9 @@ jobs:
           ./gradlew --no-daemon --stacktrace -PgithubUpdateCheck=true assembleRelease
           test -f app/build/outputs/apk/release/app-release.apk
 
+      - name: Check 16 KB page alignment
+        run: python3 scripts/check-apk-page-alignment.py app/build/outputs/apk/release/app-release.apk
+
       - name: Create or update draft GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
