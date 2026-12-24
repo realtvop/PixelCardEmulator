@@ -11,8 +11,8 @@ private const val CardsKey = "cards"
 private const val DefaultCardKey = "default_card"
 private const val ActiveCardKey = "active_card"
 
-/** Synchronous persistence for the small card catalog. */
-class CardStore(context: Context) {
+/** Synchronous persistence for the small card catalog. Saving also redraws the home screen widgets. */
+class CardStore(private val context: Context) {
     private val preferences = context.getSharedPreferences(PreferencesName, Context.MODE_PRIVATE)
 
     fun loadCards(): List<SavedCard> = runCatching {
@@ -48,6 +48,7 @@ class CardStore(context: Context) {
         check(preferences.edit().putString(CardsKey, array.toString()).commit()) {
             "Could not save cards"
         }
+        CardWidgets.requestUpdate(context)
     }
 
     fun loadDefaultCardId(): String? = preferences.getString(DefaultCardKey, null)
@@ -56,6 +57,7 @@ class CardStore(context: Context) {
         check(preferences.edit().putString(DefaultCardKey, id).commit()) {
             "Could not save the default card"
         }
+        CardWidgets.requestUpdate(context)
     }
 
     fun loadActiveCardId(): String? = preferences.getString(ActiveCardKey, null)
@@ -64,6 +66,7 @@ class CardStore(context: Context) {
         check(preferences.edit().putString(ActiveCardKey, id).commit()) {
             "Could not save the active card"
         }
+        CardWidgets.requestUpdate(context)
     }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {

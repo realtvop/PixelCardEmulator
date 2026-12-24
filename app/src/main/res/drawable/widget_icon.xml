@@ -1,0 +1,230 @@
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <item
+        android:id="@+id/widget_icon_on"
+        android:state_checked="true">
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="40dp"
+                android:height="40dp"
+                android:viewportWidth="40"
+                android:viewportHeight="40">
+                <group
+                    android:name="shape_group"
+                    android:pivotX="20"
+                    android:pivotY="20">
+                    <path
+                        android:name="shape"
+                        android:fillColor="@color/widget_primary"
+                        android:pathData="@string/widget_icon_cookie" />
+                </group>
+                <group
+                    android:scaleX="0.92"
+                    android:scaleY="0.92"
+                    android:translateX="8.96"
+                    android:translateY="8.96">
+                    <path
+                        android:name="waves"
+                        android:pathData="@string/widget_waves"
+                        android:strokeColor="@color/widget_on_primary"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="2" />
+                </group>
+            </vector>
+        </aapt:attr>
+    </item>
+
+    <item
+        android:id="@+id/widget_icon_off">
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="40dp"
+                android:height="40dp"
+                android:viewportWidth="40"
+                android:viewportHeight="40">
+                <group
+                    android:name="shape_group"
+                    android:pivotX="20"
+                    android:pivotY="20">
+                    <path
+                        android:name="shape"
+                        android:fillColor="@color/widget_card"
+                        android:pathData="@string/widget_icon_circle" />
+                </group>
+                <group
+                    android:scaleX="0.92"
+                    android:scaleY="0.92"
+                    android:translateX="8.96"
+                    android:translateY="8.96">
+                    <path
+                        android:name="waves"
+                        android:pathData="@string/widget_waves"
+                        android:strokeColor="@color/widget_on_surface_variant"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="2" />
+                </group>
+            </vector>
+        </aapt:attr>
+    </item>
+
+    <transition
+        android:fromId="@id/widget_icon_off"
+        android:toId="@id/widget_icon_on">
+        <aapt:attr name="android:drawable">
+            <animated-vector>
+                <aapt:attr name="android:drawable">
+                    <vector
+                        android:width="40dp"
+                        android:height="40dp"
+                        android:viewportWidth="40"
+                        android:viewportHeight="40">
+                        <group
+                            android:name="shape_group"
+                            android:pivotX="20"
+                            android:pivotY="20">
+                            <path
+                                android:name="shape"
+                                android:fillColor="@color/widget_card"
+                                android:pathData="@string/widget_icon_circle" />
+                        </group>
+                        <group
+                            android:scaleX="0.92"
+                            android:scaleY="0.92"
+                            android:translateX="8.96"
+                            android:translateY="8.96">
+                            <path
+                                android:name="waves"
+                                android:pathData="@string/widget_waves"
+                                android:strokeColor="@color/widget_on_surface_variant"
+                                android:strokeLineCap="round"
+                                android:strokeWidth="2" />
+                        </group>
+                    </vector>
+                </aapt:attr>
+                <target android:name="shape_group">
+                    <aapt:attr name="android:animation">
+                        <objectAnimator
+                            android:duration="350"
+                            android:interpolator="@interpolator/widget_spatial"
+                            android:propertyName="rotation"
+                            android:valueFrom="-80"
+                            android:valueTo="0"
+                            android:valueType="floatType" />
+                    </aapt:attr>
+                </target>
+                <target android:name="shape">
+                    <aapt:attr name="android:animation">
+                        <set>
+                            <objectAnimator
+                                android:duration="350"
+                                android:interpolator="@interpolator/widget_spatial"
+                                android:propertyName="pathData"
+                                android:valueFrom="@string/widget_icon_circle"
+                                android:valueTo="@string/widget_icon_cookie"
+                                android:valueType="pathType" />
+                            <objectAnimator
+                                android:duration="200"
+                                android:interpolator="@interpolator/widget_effects"
+                                android:propertyName="fillColor"
+                                android:valueFrom="@color/widget_card"
+                                android:valueTo="@color/widget_primary"
+                                android:valueType="colorType" />
+                        </set>
+                    </aapt:attr>
+                </target>
+                <target android:name="waves">
+                    <aapt:attr name="android:animation">
+                        <objectAnimator
+                            android:duration="200"
+                            android:interpolator="@interpolator/widget_effects"
+                            android:propertyName="strokeColor"
+                            android:valueFrom="@color/widget_on_surface_variant"
+                            android:valueTo="@color/widget_on_primary"
+                            android:valueType="colorType" />
+                    </aapt:attr>
+                </target>
+            </animated-vector>
+        </aapt:attr>
+    </transition>
+
+    <transition
+        android:fromId="@id/widget_icon_on"
+        android:toId="@id/widget_icon_off">
+        <aapt:attr name="android:drawable">
+            <animated-vector>
+                <aapt:attr name="android:drawable">
+                    <vector
+                        android:width="40dp"
+                        android:height="40dp"
+                        android:viewportWidth="40"
+                        android:viewportHeight="40">
+                        <group
+                            android:name="shape_group"
+                            android:pivotX="20"
+                            android:pivotY="20">
+                            <path
+                                android:name="shape"
+                                android:fillColor="@color/widget_primary"
+                                android:pathData="@string/widget_icon_cookie" />
+                        </group>
+                        <group
+                            android:scaleX="0.92"
+                            android:scaleY="0.92"
+                            android:translateX="8.96"
+                            android:translateY="8.96">
+                            <path
+                                android:name="waves"
+                                android:pathData="@string/widget_waves"
+                                android:strokeColor="@color/widget_on_primary"
+                                android:strokeLineCap="round"
+                                android:strokeWidth="2" />
+                        </group>
+                    </vector>
+                </aapt:attr>
+                <target android:name="shape_group">
+                    <aapt:attr name="android:animation">
+                        <objectAnimator
+                            android:duration="350"
+                            android:interpolator="@interpolator/widget_spatial"
+                            android:propertyName="rotation"
+                            android:valueFrom="0"
+                            android:valueTo="-80"
+                            android:valueType="floatType" />
+                    </aapt:attr>
+                </target>
+                <target android:name="shape">
+                    <aapt:attr name="android:animation">
+                        <set>
+                            <objectAnimator
+                                android:duration="350"
+                                android:interpolator="@interpolator/widget_spatial"
+                                android:propertyName="pathData"
+                                android:valueFrom="@string/widget_icon_cookie"
+                                android:valueTo="@string/widget_icon_circle"
+                                android:valueType="pathType" />
+                            <objectAnimator
+                                android:duration="200"
+                                android:interpolator="@interpolator/widget_effects"
+                                android:propertyName="fillColor"
+                                android:valueFrom="@color/widget_primary"
+                                android:valueTo="@color/widget_card"
+                                android:valueType="colorType" />
+                        </set>
+                    </aapt:attr>
+                </target>
+                <target android:name="waves">
+                    <aapt:attr name="android:animation">
+                        <objectAnimator
+                            android:duration="200"
+                            android:interpolator="@interpolator/widget_effects"
+                            android:propertyName="strokeColor"
+                            android:valueFrom="@color/widget_on_primary"
+                            android:valueTo="@color/widget_on_surface_variant"
+                            android:valueType="colorType" />
+                    </aapt:attr>
+                </target>
+            </animated-vector>
+        </aapt:attr>
+    </transition>
+</animated-selector>

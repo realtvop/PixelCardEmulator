@@ -19,6 +19,7 @@ English | [简体中文](README.zh-CN.md)
 - **UID Support**: 4-byte, 7-byte, and 10-byte NFC-A UIDs.
 - **Card Management**: Read cards via NFC, enter hex UIDs manually, set default card, and mask UIDs for privacy.
 - **Quick Settings Tile**: Open a card picker and activate or deactivate a saved card directly from Android Quick Settings.
+- **Home Screen Widgets**: Pick a saved card from a list, or use the 3×1 or 2×2 widget to step through cards and tap to activate or deactivate.
 - **Material 3 Expressive UI**: Dynamic Color, smooth transitions, swipe actions, and haptics.
 
 ## Screenshots

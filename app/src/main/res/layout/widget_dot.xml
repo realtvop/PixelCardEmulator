@@ -1,0 +1,11 @@
+<!-- A check box only because it can animate when its state changes. -->
+<CheckBox xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="14dp"
+    android:layout_height="6dp"
+    android:background="@drawable/widget_dot"
+    android:button="@null"
+    android:clickable="false"
+    android:focusable="false"
+    android:importantForAccessibility="no"
+    android:minWidth="0dp"
+    android:minHeight="0dp" />

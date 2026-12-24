@@ -1,0 +1,6 @@
+<!-- The default effects motion of Material 3 Expressive, for colors. -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.34"
+    android:controlY1="0.80"
+    android:controlX2="0.34"
+    android:controlY2="1.00" />
