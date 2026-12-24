@@ -1,0 +1,35 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="24dp"
+            android:height="48dp"
+            android:viewportWidth="24"
+            android:viewportHeight="48">
+            <path
+                android:name="side"
+                android:fillColor="@color/widget_card_active"
+                android:pathData="@string/widget_card_side_active" />
+        </vector>
+    </aapt:attr>
+    <target android:name="side">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="400"
+                    android:interpolator="@interpolator/widget_spatial"
+                    android:propertyName="pathData"
+                    android:valueFrom="@string/widget_card_side_active"
+                    android:valueTo="@string/widget_card_side"
+                    android:valueType="pathType" />
+                <objectAnimator
+                    android:duration="400"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="fillColor"
+                    android:valueFrom="@color/widget_card_active"
+                    android:valueTo="@color/widget_card"
+                    android:valueType="colorType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

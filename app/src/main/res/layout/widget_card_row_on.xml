@@ -1,0 +1,41 @@
+<!-- A card in the list that becomes active. See widget_card_row_off.xml. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="horizontal">
+
+        <ProgressBar
+            android:layout_width="24dp"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_card_side_on" />
+
+        <ProgressBar
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="-1dp"
+            android:layout_weight="1"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_card_fill_on"
+            android:indeterminateOnly="false" />
+
+        <ProgressBar
+            android:layout_width="24dp"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_card_side_on"
+            android:rotation="180" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/WidgetCardName"
+        android:id="@+id/widget_card_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</FrameLayout>

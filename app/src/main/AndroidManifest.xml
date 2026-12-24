@@ -68,6 +68,39 @@
                 <action android:name="com.android.nfc_extras.action.RF_FIELD_OFF_DETECTED" />
             </intent-filter>
         </receiver>
+        <receiver
+            android:name=".CardListWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_list">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/card_list_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".CardRowWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_row">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/card_row_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".CardSquareWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_square">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/card_square_widget_info" />
+        </receiver>
         <service
             android:name=".WirelessDebuggingService"
             android:exported="false"

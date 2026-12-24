@@ -1,0 +1,6 @@
+<!-- The fast spatial motion of Material 3 Expressive, which overshoots a little. -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.42"
+    android:controlY1="1.67"
+    android:controlX2="0.21"
+    android:controlY2="0.90" />
