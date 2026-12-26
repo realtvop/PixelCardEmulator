@@ -79,6 +79,19 @@
     <string name="language_system_default">跟随系统</string>
     <string name="star_on_github">在 GitHub 上点个 Star</string>
 
+    <!-- Home screen widgets -->
+    <string name="widget_list">卡片列表</string>
+    <string name="widget_description">在主屏幕上快速切换模拟的卡片</string>
+    <string name="widget_row">快速切卡</string>
+    <string name="widget_row_description">逐张切换卡片，点按开启或关闭模拟</string>
+    <string name="widget_square">快速切卡（大）</string>
+    <string name="widget_previous_card">上一张卡片</string>
+    <string name="widget_next_card">下一张卡片</string>
+    <string name="widget_switching">正在切换…</string>
+    <string name="widget_tap_to_activate">点按以激活</string>
+    <string name="widget_preview_card_1">办公室</string>
+    <string name="widget_preview_card_2">家</string>
+
     <!-- Banner at the top of the card list when GitHub has a newer release -->
     <string name="update_available">发现新版本 %1$s</string>
     <string name="download">下载</string>

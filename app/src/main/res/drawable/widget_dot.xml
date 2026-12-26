@@ -1,0 +1,141 @@
+<!-- A dot that stretches while its card is selected. Disabled dots are smaller. -->
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <item
+        android:id="@+id/widget_dot_selected"
+        android:state_checked="true">
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="14dp"
+                android:height="6dp"
+                android:viewportWidth="14"
+                android:viewportHeight="6">
+                <path
+                    android:name="dot"
+                    android:fillAlpha="1"
+                    android:fillColor="@color/widget_on_surface_variant"
+                    android:pathData="@string/widget_dot_selected" />
+            </vector>
+        </aapt:attr>
+    </item>
+
+    <item
+        android:id="@+id/widget_dot_small"
+        android:state_enabled="false">
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="14dp"
+                android:height="6dp"
+                android:viewportWidth="14"
+                android:viewportHeight="6">
+                <path
+                    android:name="dot"
+                    android:fillAlpha="0.4"
+                    android:fillColor="@color/widget_on_surface_variant"
+                    android:pathData="M7,1L7,1C8.1,1 9,1.9 9,3C9,4.1 8.1,5 7,5L7,5C5.9,5 5,4.1 5,3C5,1.9 5.9,1 7,1Z" />
+            </vector>
+        </aapt:attr>
+    </item>
+
+    <item
+        android:id="@+id/widget_dot_normal">
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="14dp"
+                android:height="6dp"
+                android:viewportWidth="14"
+                android:viewportHeight="6">
+                <path
+                    android:name="dot"
+                    android:fillAlpha="0.4"
+                    android:fillColor="@color/widget_on_surface_variant"
+                    android:pathData="@string/widget_dot_normal" />
+            </vector>
+        </aapt:attr>
+    </item>
+
+    <transition
+        android:fromId="@id/widget_dot_normal"
+        android:toId="@id/widget_dot_selected">
+        <aapt:attr name="android:drawable">
+            <animated-vector>
+                <aapt:attr name="android:drawable">
+                    <vector
+                        android:width="14dp"
+                        android:height="6dp"
+                        android:viewportWidth="14"
+                        android:viewportHeight="6">
+                        <path
+                            android:name="dot"
+                            android:fillAlpha="0.4"
+                            android:fillColor="@color/widget_on_surface_variant"
+                            android:pathData="@string/widget_dot_normal" />
+                    </vector>
+                </aapt:attr>
+                <target android:name="dot">
+                    <aapt:attr name="android:animation">
+                        <set>
+                            <objectAnimator
+                                android:duration="350"
+                                android:interpolator="@interpolator/widget_spatial"
+                                android:propertyName="pathData"
+                                android:valueFrom="@string/widget_dot_normal"
+                                android:valueTo="@string/widget_dot_selected"
+                                android:valueType="pathType" />
+                            <objectAnimator
+                                android:duration="200"
+                                android:interpolator="@interpolator/widget_effects"
+                                android:propertyName="fillAlpha"
+                                android:valueFrom="0.4"
+                                android:valueTo="1"
+                                android:valueType="floatType" />
+                        </set>
+                    </aapt:attr>
+                </target>
+            </animated-vector>
+        </aapt:attr>
+    </transition>
+
+    <transition
+        android:fromId="@id/widget_dot_selected"
+        android:toId="@id/widget_dot_normal">
+        <aapt:attr name="android:drawable">
+            <animated-vector>
+                <aapt:attr name="android:drawable">
+                    <vector
+                        android:width="14dp"
+                        android:height="6dp"
+                        android:viewportWidth="14"
+                        android:viewportHeight="6">
+                        <path
+                            android:name="dot"
+                            android:fillAlpha="1"
+                            android:fillColor="@color/widget_on_surface_variant"
+                            android:pathData="@string/widget_dot_selected" />
+                    </vector>
+                </aapt:attr>
+                <target android:name="dot">
+                    <aapt:attr name="android:animation">
+                        <set>
+                            <objectAnimator
+                                android:duration="350"
+                                android:interpolator="@interpolator/widget_spatial"
+                                android:propertyName="pathData"
+                                android:valueFrom="@string/widget_dot_selected"
+                                android:valueTo="@string/widget_dot_normal"
+                                android:valueType="pathType" />
+                            <objectAnimator
+                                android:duration="200"
+                                android:interpolator="@interpolator/widget_effects"
+                                android:propertyName="fillAlpha"
+                                android:valueFrom="1"
+                                android:valueTo="0.4"
+                                android:valueType="floatType" />
+                        </set>
+                    </aapt:attr>
+                </target>
+            </animated-vector>
+        </aapt:attr>
+    </transition>
+</animated-selector>

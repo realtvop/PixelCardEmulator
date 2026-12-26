@@ -1,0 +1,9 @@
+<!-- Sits between the cards and the edge of the widget, and ends above its rounded corner. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetRight="4dp"
+    android:insetBottom="12dp">
+    <shape>
+        <solid android:color="@color/widget_on_surface_variant" />
+        <corners android:radius="2dp" />
+    </shape>
+</inset>

@@ -1,0 +1,50 @@
+<resources>
+    <style name="WidgetTitle">
+        <item name="android:ellipsize">end</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Medium</item>
+        <item name="android:textColor">@color/widget_on_surface</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="WidgetStatus">
+        <item name="android:ellipsize">end</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Small</item>
+        <item name="android:textColor">@color/widget_on_surface_variant</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- For a CheckBox, because it animates its background when RemoteViews changes its state. -->
+    <style name="WidgetIcon">
+        <item name="android:background">@drawable/widget_icon</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:button">@null</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+    </style>
+
+    <style name="WidgetCardName">
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Medium</item>
+        <item name="android:textColor">@color/widget_on_surface</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- A whole card in the list. For a CheckBox, because RemoteViews can set its state. -->
+    <style name="WidgetCardRow" parent="WidgetCardName">
+        <item name="android:background">@drawable/widget_card</item>
+        <item name="android:button">@null</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+    </style>
+</resources>
