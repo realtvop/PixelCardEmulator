@@ -18,6 +18,7 @@ English | [简体中文](README.zh-CN.md)
   - **Raw NCI Fallback**: Direct controller communication via vendor NCI commands with automatic parameter snapshot and restore.
 - **UID Support**: 4-byte, 7-byte, and 10-byte NFC-A UIDs.
 - **Card Management**: Read cards via NFC, enter hex UIDs manually, set default card, and mask UIDs for privacy.
+- **Write UID to CUID Cards**: Write a saved 4-byte UID to a blank or rewritable Gen2/CUID MIFARE Classic magic card from the card editor.
 - **Quick Settings Tile**: Open a card picker and activate or deactivate a saved card directly from Android Quick Settings.
 - **Home Screen Widgets**: Pick a saved card from a list, or use the 3×1 or 2×2 widget to step through cards and tap to activate or deactivate.
 - **Material 3 Expressive UI**: Dynamic Color, smooth transitions, swipe actions, and haptics.
@@ -61,6 +62,7 @@ These demo screenshots were captured from the Android Emulator. The editor uses 
 ## Limitations
 
 - **UID Only**: Emulates only the ISO 14443-A UID (`NFCID1`). Does **not** emulate encrypted card data (e.g. MIFARE Classic sectors, DESFire crypto, or bank payment cards).
+- **CUID Writing**: Writes only 4-byte UIDs to Gen2/CUID magic cards that accept a normal block 0 write. Gen1a UID cards need a 7-bit backdoor command Android cannot send, and 7-byte or 10-byte UIDs are not supported for writing.
 - **Authorized Use Only**: Use the app only with cards and systems you own or are explicitly authorized to test.
 - **On-Device Only**: Network access is used to connect to Android's wireless ADB service on the same device during permission setup. The APK from GitHub Releases also asks GitHub for the latest release at most once a day, to show an update banner; F-Droid and self-built APKs never do. The app does not upload card UIDs and includes no analytics or telemetry.
 - **Raw NCI Safety**: Raw NCI mode temporarily changes NFC controller parameters and automatically snapshots and restores the original configuration.
