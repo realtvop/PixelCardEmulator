@@ -116,6 +116,7 @@ fun CardEditorScreen(
     val uidFocused by uidInteraction.collectIsFocusedAsState()
     var scanning by rememberSaveable { mutableStateOf(false) }
     var scanError by rememberSaveable { mutableStateOf<String?>(null) }
+    var writingUid by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmingDelete by rememberSaveable { mutableStateOf(false) }
 
     // Null until the UID has as many bytes as the chosen size.
@@ -292,12 +293,36 @@ fun CardEditorScreen(
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(stringResource(R.string.scan_card))
                 }
+
+                Spacer(Modifier.height(8.dp))
+                FilledTonalButton(
+                    onClick = { uid?.let { writingUid = it } },
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = uid != null && uidSize == 4,
+                ) {
+                    Text(stringResource(R.string.write_to_card))
+                }
+                if (uidSize != 4) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.write_uid_four_byte_only),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
         }
     }
 
     if (scanning) {
         ScanDialog(error = scanError, onDismiss = { scanning = false })
+    }
+
+    writingUid?.let { writing ->
+        WriteUidDialog(targetUidHex = writing, onDismiss = { writingUid = null })
     }
 
     if (card != null && confirmingDelete) {
@@ -428,7 +453,7 @@ private fun NfcUidReader(
     }
 }
 
-private tailrec fun Context.findActivity(): Activity? = when (this) {
+internal tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null

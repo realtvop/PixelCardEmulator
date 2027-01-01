@@ -37,6 +37,31 @@
     <string name="nfc_unavailable">This device does not have NFC.</string>
     <string name="nfc_disabled">Turn on NFC to scan a card.</string>
     <string name="unsupported_uid_length">Only 4, 7, or 10-byte NFC-A UIDs are supported.</string>
+
+    <!-- Write UID to a CUID/Gen2 magic card -->
+    <string name="write_to_card">Write CUID</string>
+    <string name="write">Write</string>
+    <string name="write_uid_title">Write CUID</string>
+    <string name="write_uid_success">CUID written</string>
+    <string name="write_uid_failed_title">Could not write CUID</string>
+    <string name="write_uid_four_byte_only">Only 4-byte UIDs can be written to CUID cards.</string>
+    <string name="write_uid_explanation">This overwrites the target CUID card\'s UID. Use only your own blank or rewritable CUID card.</string>
+    <string name="custom_key">Custom key</string>
+    <string name="default_key">Default key</string>
+    <string name="sector_key">Custom key (hex)</string>
+    <string name="write_uid_waiting">Hold the new CUID card against the back of the phone.</string>
+    <string name="write_uid_writing">Writing UID…</string>
+    <string name="write_uid_verify">UID written. Remove the card and tap it again to verify.</string>
+    <string name="write_uid_verified">Verified. The card now reports the new UID.</string>
+    <string name="write_uid_verify_mismatch">The card did not show the new UID.</string>
+    <string name="write_uid_not_mifare_classic">This card is not a CUID card.</string>
+    <string name="write_uid_unsupported_card">This card\'s UID length is not supported.</string>
+    <string name="write_uid_unsupported_target">This UID cannot be written to a CUID card.</string>
+    <string name="write_uid_invalid_key">Enter a 6-byte hex key (12 digits).</string>
+    <string name="write_uid_auth_failed">Could not unlock this card. It may have a custom key.</string>
+    <string name="write_uid_not_writable">This card could not be written. It may not be a rewritable CUID card.</string>
+    <string name="write_uid_verification_failed">The card did not keep the new UID.</string>
+    <string name="write_uid_connection_failed">Lost connection to the card. Try again.</string>
     <string name="permission_required">Set up permission</string>
     <string name="permission_explanation">UID emulation changes NFC controller settings and requires a one-time development permission. Choose one method below. This emulates only the UID, not card data.</string>
     <string name="grant_with_shizuku">Grant with Shizuku</string>

@@ -35,6 +35,31 @@
     <string name="nfc_unavailable">此设备不支持 NFC。</string>
     <string name="nfc_disabled">请开启 NFC 以扫描卡片。</string>
     <string name="unsupported_uid_length">仅支持 4、7 或 10 字节的 NFC-A UID。</string>
+
+    <!-- Write UID to a CUID/Gen2 magic card -->
+    <string name="write_to_card">写入 CUID</string>
+    <string name="write">写入</string>
+    <string name="write_uid_title">写入 CUID</string>
+    <string name="write_uid_success">CUID 已写入</string>
+    <string name="write_uid_failed_title">无法写入 CUID</string>
+    <string name="write_uid_four_byte_only">只有 4 字节 UID 可以写入 CUID 卡。</string>
+    <string name="write_uid_explanation">这会覆盖目标 CUID 卡的 UID。请仅用于自己的空白或可重写 CUID 卡。</string>
+    <string name="custom_key">自定义密钥</string>
+    <string name="default_key">默认密钥</string>
+    <string name="sector_key">自定义密钥（十六进制）</string>
+    <string name="write_uid_waiting">将新的 CUID 卡贴近手机背面。</string>
+    <string name="write_uid_writing">正在写入 UID…</string>
+    <string name="write_uid_verify">UID 已写入。请移开卡片，再感应一次以验证。</string>
+    <string name="write_uid_verified">验证成功，卡片已使用新的 UID。</string>
+    <string name="write_uid_verify_mismatch">卡片没有显示新的 UID。</string>
+    <string name="write_uid_not_mifare_classic">这张卡不是 CUID 卡。</string>
+    <string name="write_uid_unsupported_card">这张卡的 UID 长度不支持写入。</string>
+    <string name="write_uid_unsupported_target">这个 UID 无法写入 CUID 卡。</string>
+    <string name="write_uid_invalid_key">请输入 6 字节密钥（12 位十六进制）。</string>
+    <string name="write_uid_auth_failed">无法解锁此卡，可能已设置自定义密钥。</string>
+    <string name="write_uid_not_writable">无法写入此卡，它可能不是可重写的 CUID 卡。</string>
+    <string name="write_uid_verification_failed">卡片没有保留新的 UID。</string>
+    <string name="write_uid_connection_failed">与卡片的连接中断，请重试。</string>
     <string name="permission_required">设置权限</string>
     <string name="permission_explanation">UID 模拟需要修改 NFC 控制器设置，因此需要授予一次开发者权限。请选择以下任一方式。本应用仅模拟 UID，不模拟卡片数据。</string>
     <string name="grant_with_shizuku">通过 Shizuku 授权</string>
